@@ -1,15 +1,4 @@
 import { test, expect, Page } from '@playwright/test';
-import { beforeEach, describe } from 'node:test';
-
-//     const loginPageLocators = (page) => ({
-//   form: page.getByTestId('login-form'),
-//   title: page.getByTestId('login-title'),
-//   emailInput: page.getByPlaceholder('your@email.com'),
-//   passwordInput: page.getByPlaceholder('Введіть пароль'),
-//   togglePassword: page.getByTestId('toggle-password-visibility'),
-
-
-
 
 test.describe('Check Login page', () => {
 
