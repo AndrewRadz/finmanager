@@ -36,16 +36,6 @@ test.describe('Check Login page', () => {
         await expect(page).toHaveURL('/');
     })
 
-    test('open registration page', async({ page }) => { // Will be moved to the Register page
-        const registerLink = page.getByTestId('switch-to-register-button');
-        const registerPage = page.getByTestId('register-page');
-
-        await expect(registerLink).toBeVisible();
-        await expect(registerLink).toHaveText('Зареєструватися');
-        await registerLink.click();
-        await expect(registerPage).toBeVisible({timeout: 5000});
-    })
-
     test('Login page contains header', async({ page }) => {
         const login = loginPageLocators(page);
         await expect(login.loginFormTitle).toBeVisible();
