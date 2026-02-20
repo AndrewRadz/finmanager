@@ -140,7 +140,7 @@ test.describe('Check registration', () => {
         await expect(locators.passwordInput).toBeEditable();
     })
 
-    test('Toggle password is hiding password by default', async({ page }) => {
+    test('Toggle password has "Show password" aria-label by default', async({ page }) => {
         const locators = registrationPageLocators(page);
         await expect(locators.togglePassword).toHaveAttribute('aria-label', 'Show password');
     })
