@@ -9,6 +9,9 @@ export class LoginPage {
     readonly togglePassword: Locator;
     readonly submitButton: Locator;
     readonly switchToRegisterLink: Locator;
+    readonly emailError: Locator;
+    readonly passwordError: Locator;
+    readonly loginError: Locator;
 
 
     constructor(page: Page) {
@@ -20,10 +23,39 @@ export class LoginPage {
         this.togglePassword = page.getByTestId('toggle-password-visibility');
         this.submitButton = page.getByTestId('login-submit-button');
         this.switchToRegisterLink = page.getByTestId('switch-to-register-button');
+        this.emailError = page.getByTestId('email-error');
+        this.passwordError = page.getByTestId('password-error');
+        this.loginError = page.getByTestId('login-error');
+
     }
 
     async open() {
         await this.page.goto('/');
+    }
+
+    async login(
+        email: string,
+        password: string) {
+        await expect(this.emailInput).toBeEnabled();
+        await expect(this.passwordInput).toBeEnabled();
+        await expect(this.submitButton).toBeEnabled();
+
+        await this.emailInput.fill(email);
+        await this.passwordInput.fill(password);
+        await this.submitButton.click();
+    }
+
+    async loginNonExistUser(
+        email: string,
+        password: string) {
+        await expect(this.emailInput).toBeEnabled();
+        await expect(this.passwordInput).toBeEnabled();
+        await expect(this.submitButton).toBeEnabled();
+
+        await this.emailInput.fill(email);
+        await this.passwordInput.fill(password);
+        await this.submitButton.click();
+        await expect(this.loginError).toBeVisible();
     }
 
     async switchToRegister() {
@@ -72,16 +104,35 @@ export class LoginPage {
         await expect(this.togglePassword).toBeVisible();
         await expect(this.togglePassword).toBeEnabled();
         await this.togglePassword.click();
+    }
+
+    async verifyPasswordVisible() {
         await expect(this.togglePassword).toHaveAttribute(
             'aria-label',
             'Hide password'
         );
     }
 
-    async clickSubmitButton() { // Why we check that its Disabled?
+    async clickSubmitButton() {
         await expect(this.submitButton).toBeVisible();
         await expect(this.submitButton).toBeEnabled();
         await this.submitButton.click();
+    }
+
+    async checkEmailRequired(value: string) {
+        await expect(this.emailError).toBeHidden;
+        await this.passwordInput.fill(value);
+        await this.submitButton.click();
+        await expect(this.emailError).toBeVisible({ timeout: 3000 });
+        await expect(this.page).toHaveURL('/');
+    }
+
+    async checkPasswordRequired(value: string) {
+        await expect(this.passwordError).toBeHidden;
+        await this.emailInput.fill(value);
+        await this.submitButton.click();
+        await expect(this.passwordError).toBeVisible({ timeout: 3000 });
+        await expect(this.page).toHaveURL('/');
     }
 
 }
