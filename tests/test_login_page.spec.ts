@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { RegisterPage } from '../pages/RegisterPage';
 import { LoginPage } from '../pages/LoginPage';
 
@@ -7,7 +7,7 @@ test.describe('Check Login Page', () => {
     let registerPage: RegisterPage;
 
     const existUser = {
-        email: 'qyjigemof@mailinator.com',
+        email: 'vucagozej@mailinator.com',
         password: 'Pa$$w0rd!',
     }
 
@@ -26,29 +26,47 @@ test.describe('Check Login Page', () => {
         await loginPage.login(
             existUser.email,
             existUser.password)
+        await expect(loginPage.form).not.toBeVisible();
     })
 
     test('User can NOT login with non-registered credentials', async() => {
-        await loginPage.loginNonExistUser(
+        await loginPage.login(
             nonExistUser.email,
             nonExistUser.password)
+        await expect(loginPage.form).toBeVisible();
+        await expect(loginPage.loginError).toBeVisible();
     })
 
     test('Verify "Email" field is required', async() => {
-        await loginPage.checkEmailRequired(existUser.password);
+        await loginPage.expectLoaded();
+        await loginPage.fillPassword(existUser.password);
+        await loginPage.clickSubmitButton();
+        await expect(loginPage.form).toBeVisible();
+        await expect(loginPage.emailError).toBeVisible();
+        
     })
 
     test('Verify "Password" field is required', async() => {
-        await loginPage.checkEmailRequired(existUser.email);
+        await loginPage.expectLoaded();
+        await loginPage.fillEmail(existUser.email);
+        await loginPage.clickSubmitButton();
+        await expect(loginPage.form).toBeVisible();
+        await expect(loginPage.passwordError).toBeVisible();
     })
 
     test('Verify password is hidden by default', async() => {
-        await loginPage.expectPasswordHiddenByDefault();
+        await loginPage.expectLoaded();
+        await loginPage.fillPassword(existUser.password);
+        await expect(loginPage.passwordInput)
+            .not.toHaveAttribute('type', 'text');
     })
 
-    test('Verify click [Password] toggle chow the password', async() => {
+    test('Verify click [Password] toggle show the password', async() => {
+        await loginPage.expectLoaded();
+        await loginPage.fillPassword(existUser.password);
         await loginPage.clickTogglePassword();
-        await loginPage.verifyPasswordVisible();
+        await expect(loginPage.passwordInput)
+            .toHaveAttribute('type', 'text');
     })
 
 })
