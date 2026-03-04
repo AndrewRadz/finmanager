@@ -68,9 +68,4 @@ export class LoginPage {
         await this.submitButton.click();
     }
 
-    async checkPasswordRequired(value: string) {
-        await this.emailInput.fill(value);
-        await this.submitButton.click();
-    }
-
 }

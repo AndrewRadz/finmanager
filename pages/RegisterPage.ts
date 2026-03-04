@@ -1,57 +1,57 @@
 import { expect, Page, Locator } from '@playwright/test';
- 
+
 export class RegisterPage {
     readonly page: Page;
- 
+
     readonly registerTitle: Locator;
     readonly nameInput: Locator;
     readonly emailInput: Locator;
     readonly passwordInput: Locator;
     readonly confirmPasswordInput: Locator;
- 
+
     readonly togglePassword: Locator;
     readonly toggleConfirmPassword: Locator;
- 
+
     readonly submitButton: Locator;
     readonly switchToLoginLink: Locator;
     readonly switchToRegister: Locator;
- 
+
     readonly errorConfirmPassword: Locator;
- 
+
     constructor(page: Page) {
         this.page = page;
- 
+
         this.registerTitle = page.getByTestId('register-title');
- 
+
         this.nameInput = page.getByPlaceholder('Іван Петренко');
         this.emailInput = page.getByPlaceholder('your@email.com');
         this.passwordInput = page.getByTestId('register-password-input');
         this.confirmPasswordInput = page.getByTestId('register-confirm-password-input');
- 
+
         this.togglePassword = page.getByTestId('toggle-password-visibility');
         this.toggleConfirmPassword = page.getByTestId('toggle-confirm-password-visibility');
- 
+
         this.submitButton = page.getByTestId('register-submit-button');
         this.switchToLoginLink = page.getByTestId('switch-to-login-button');
         this.switchToRegister = page.getByTestId('switch-to-register-button');
- 
+
         this.errorConfirmPassword = page.getByTestId('confirm-password-error');
     }
- 
+
     async openRegistrationLink() {
         await this.switchToRegister.click();
         await this.expectOpened();
     }
- 
+
     async expectOpened() {
         await expect(this.registerTitle).toBeVisible();
     }
- 
+
     async switchToLogin() {
         await this.switchToLoginLink.click();
         await expect(this.page).toHaveURL('/');
     }
- 
+
     async fillRegisterForm(data: {
         name: string;
         email: string;
@@ -63,28 +63,42 @@ export class RegisterPage {
         await this.passwordInput.fill(data.password);
         await this.confirmPasswordInput.fill(data.confirmPassword);
     }
- 
+
+    async registerUser(data: {
+        name: string,
+        email: string,
+        password: string,
+        confirmPassword: string,
+    }
+    ) {
+        await this.nameInput.fill(data.name);
+        await this.emailInput.fill(data.email);
+        await this.passwordInput.fill(data.password);
+        await this.confirmPasswordInput.fill(data.confirmPassword);   
+        await this.submitButton.click();
+    }
+
     async submit() {
         await this.submitButton.click();
     }
- 
+
     async expectConfirmPasswordErrorVisible() {
         await expect(this.errorConfirmPassword).toBeVisible();
     }
- 
+
     async expectPasswordHidden() {
         await expect(this.passwordInput).toHaveAttribute('type', 'password');
     }
- 
+
     async togglePasswordVisibility() {
         await this.togglePassword.click();
     }
- 
+
     async expectPasswordVisible() {
         await expect(this.passwordInput).toHaveAttribute('type', 'text');
     }
 
-        async showErrorConfirmPassword(invalidUserData: object) {
+    async showErrorConfirmPassword(invalidUserData: object) {
         await expect(this.nameInput).toBeEnabled();
         await expect(this.emailInput).toBeEnabled();
         await expect(this.passwordInput).toBeEnabled();

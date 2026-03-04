@@ -1,24 +1,18 @@
 import { expect, test } from '@playwright/test';
 import { RegisterPage } from '../pages/RegisterPage';
 import { LoginPage } from '../pages/LoginPage';
+import { UserFactory } from '../utils/users';
+import { FakerUserFactory } from '../utils/fakerUser';
 
 test.describe('Register Page - UI validation', () => {
     let loginPage: LoginPage;
     let registerPage: RegisterPage;
 
-    const user = {
-        name: 'Ivan',
-        email: `user${Date.now()}@test.com`,
-        password: 'password!',
-        confirmPassword: 'password!'
-    };
+    // const user = UserFactory.createValidUser();
+    // const invalidUser = UserFactory.createInvalidPasswordUser();
 
-    const invalidUser = {
-        name: 'Viktor',
-        email: `user${Date.now()}@test.com`,
-        password: '123456',
-        confirmPassword: '654321',
-    }
+    const user = FakerUserFactory.createValidUser();
+    const invalidUser = FakerUserFactory.createInvalidPasswordUser();
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
@@ -30,6 +24,7 @@ test.describe('Register Page - UI validation', () => {
     test('Fill register form', async () => {
         await registerPage.fillRegisterForm(user);
         await registerPage.submit();
+        console.log(user);
     });
 
     test('Should show error when passwords do not match', async () => {
