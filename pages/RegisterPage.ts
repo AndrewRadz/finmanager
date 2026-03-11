@@ -1,7 +1,8 @@
 import { expect, Page, Locator } from '@playwright/test';
+import { GlobalMethods } from '../utils/globalMethods';
 
-export class RegisterPage {
-    readonly page: Page;
+export class RegisterPage extends GlobalMethods {
+    // readonly page: Page;
 
     readonly registerTitle: Locator;
     readonly nameInput: Locator;
@@ -19,7 +20,7 @@ export class RegisterPage {
     readonly errorConfirmPassword: Locator;
 
     constructor(page: Page) {
-        this.page = page;
+        super(page)
 
         this.registerTitle = page.getByTestId('register-title');
 
@@ -64,18 +65,36 @@ export class RegisterPage {
         await this.confirmPasswordInput.fill(data.confirmPassword);
     }
 
-    async registerUser(data: {
+    // async registerUser(data: {
+    //     name: string,
+    //     email: string,
+    //     password: string,
+    //     confirmPassword: string,
+    // }
+    // ) {
+    //     await this.nameInput.fill(data.name);
+    //     await this.emailInput.fill(data.email);
+    //     await this.passwordInput.fill(data.password);
+    //     await this.confirmPasswordInput.fill(data.confirmPassword);   
+    //     await this.submitButton.click();
+    // }
+
+    async register(
         name: string,
-        email: string,
         password: string,
-        confirmPassword: string,
-    }
+        confirmPassword: string
     ) {
-        await this.nameInput.fill(data.name);
-        await this.emailInput.fill(data.email);
-        await this.passwordInput.fill(data.password);
-        await this.confirmPasswordInput.fill(data.confirmPassword);   
-        await this.submitButton.click();
+        await this.registerUser(
+            this.nameInput,
+            this.emailInput,
+            this.passwordInput,
+            this.confirmPasswordInput,
+            this.submitButton,
+            name,
+            email,
+            password,
+            confirmPassword
+        )
     }
 
     async submit() {

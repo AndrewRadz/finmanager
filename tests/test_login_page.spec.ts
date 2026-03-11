@@ -7,25 +7,27 @@ test.describe('Check Login Page', () => {
     let loginPage: LoginPage;
     let registerPage: RegisterPage;
 
-    test.beforeAll(async ({ page }) => {
-        const user = UserFactory.createValidUser();
-        const existUser = registerPage.registerUser(user);
-    })
+    // test.beforeAll(async () => {
+        
+        
+    // })
 
 
-    // const existUser = {
-    //     email: 'vucagozej@mailinator.com',
-    //     password: 'Pa$$w0rd!',
-    // }
+    const existUser = {
+        email: 'vucagozej@mailinator.com',
+        password: 'Pa$$w0rd!',
+    }
 
-    // const nonExistUser = {
-    //     email: 'test@test.com',
-    //     password: 'Pa$$w0rd!',
-    // }
+    const nonExistUser = {
+        email: 'test@test.com',
+        password: 'Pa$$w0rd!',
+    }
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
         registerPage = new RegisterPage(page);
+        // const existUser = UserFactory.createValidUser();
+            
         loginPage.open();
     })
 

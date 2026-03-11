@@ -1,7 +1,7 @@
 import { expect, Page, Locator } from '@playwright/test';
+import { GlobalMethods } from '../utils/globalMethods';
 
-export class LoginPage {
-    readonly page: Page;
+export class LoginPage extends GlobalMethods{
     readonly form: Locator;
     readonly title: Locator;
     readonly emailInput: Locator;
@@ -13,9 +13,8 @@ export class LoginPage {
     readonly passwordError: Locator;
     readonly loginError: Locator;
 
-
     constructor(page: Page) {
-        this.page = page;
+        super(page);
         this.form = page.getByTestId('login-form');
         this.title = page.getByTestId('login-title');
         this.emailInput = page.getByPlaceholder('your@email.com');
@@ -40,13 +39,22 @@ export class LoginPage {
         await expect(this.passwordInput).toBeVisible();
     }
 
-    async login(
-        email: string,
-        password: string) {
-        await this.emailInput.fill(email);
-        await this.passwordInput.fill(password);
-        await this.submitButton.click();
-    }
+    // async login(
+    //     email: string,
+    //     password: string) {
+    //     await this.emailInput.fill(email);
+    //     await this.passwordInput.fill(password);
+    //     await this.submitButton.click();
+    //}
+    
+    async login(email: string, password: string) {
+    await this.typeAndSubmit(
+      this.emailInput,
+      this.passwordInput,
+      email,
+      password,
+      this.submitButton
+    )};
 
     async switchToRegister() {
         await this.switchToRegisterLink.click();
