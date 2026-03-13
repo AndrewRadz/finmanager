@@ -31,7 +31,7 @@ export class GlobalMethods {
   async click(locator: Locator) {
     try {
 
-      console.log(`Clicking element`);
+      Logger.step(`Clicking element`)
 
       await expect(locator).toBeVisible({ timeout: 10000 });
       await expect(locator).toBeEnabled();
@@ -39,7 +39,7 @@ export class GlobalMethods {
       await locator.scrollIntoViewIfNeeded();
       await locator.click();
 
-      console.log(`Element clicked`);
+      Logger.step(`Element clicked`);
 
     } catch (error) {
       console.error(`Error while clicking element`);
@@ -60,13 +60,13 @@ export class GlobalMethods {
       Logger.info(`Start login process`);
 
       await this.fillField(emailLocator, email);
-      Logger.info(`Email filled successfully`);
+      Logger.step(`Email filled successfully`);
 
       await this.fillField(passwordLocator, password);
-      Logger.info(`Password filled successfully`);
+      Logger.step(`Password filled successfully`);
 
       await this.click(submitLocator);
-      Logger.info(`Login form submitted`);
+      Logger.step(`Login form submitted`);
 
     } catch (error) {
       console.error(`Login failed`);
