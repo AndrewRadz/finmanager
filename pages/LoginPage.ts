@@ -38,22 +38,14 @@ export class LoginPage extends GlobalMethods{
         await expect(this.passwordInput).toBeEnabled();
         await expect(this.passwordInput).toBeVisible();
     }
-
-    // async login(
-    //     email: string,
-    //     password: string) {
-    //     await this.emailInput.fill(email);
-    //     await this.passwordInput.fill(password);
-    //     await this.submitButton.click();
-    //}
     
     async login(email: string, password: string) {
     await this.typeAndSubmit(
       this.emailInput,
       this.passwordInput,
+      this.submitButton,
       email,
       password,
-      this.submitButton
     )};
 
     async switchToRegister() {

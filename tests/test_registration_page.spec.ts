@@ -8,11 +8,11 @@ test.describe('Register Page - UI validation', () => {
     let loginPage: LoginPage;
     let registerPage: RegisterPage;
 
-    // const user = UserFactory.createValidUser();
-    // const invalidUser = UserFactory.createInvalidPasswordUser();
+    const user = UserFactory.createValidUser();
+    const invalidUser = UserFactory.createInvalidPasswordUser();
 
-    const user = FakerUserFactory.createValidUser();
-    const invalidUser = FakerUserFactory.createInvalidPasswordUser();
+    // const user = FakerUserFactory.createValidUser();
+    // const invalidUser = FakerUserFactory.createInvalidPasswordUser();
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
@@ -21,13 +21,22 @@ test.describe('Register Page - UI validation', () => {
         await registerPage.openRegistrationLink();
     });
 
+    test('User can Sign Up', async() => {
+        await registerPage.register(
+            user.name,
+            user.email,
+            user.password,
+            user.confirmPassword
+        )
+    })
+    
     test('Fill register form', async () => {
         await registerPage.fillRegisterForm(user);
         await registerPage.submit();
         console.log(user);
     });
 
-    test('Should show error when passwords do not match', async () => {
+    test('@regression Should show error when passwords do not match', async () => {
         await registerPage.fillRegisterForm(invalidUser);
         await registerPage.submit();
         await expect(registerPage.errorConfirmPassword).toBeVisible();

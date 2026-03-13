@@ -65,22 +65,9 @@ export class RegisterPage extends GlobalMethods {
         await this.confirmPasswordInput.fill(data.confirmPassword);
     }
 
-    // async registerUser(data: {
-    //     name: string,
-    //     email: string,
-    //     password: string,
-    //     confirmPassword: string,
-    // }
-    // ) {
-    //     await this.nameInput.fill(data.name);
-    //     await this.emailInput.fill(data.email);
-    //     await this.passwordInput.fill(data.password);
-    //     await this.confirmPasswordInput.fill(data.confirmPassword);   
-    //     await this.submitButton.click();
-    // }
-
     async register(
         name: string,
+        email: string,
         password: string,
         confirmPassword: string
     ) {
